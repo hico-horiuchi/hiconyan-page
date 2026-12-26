@@ -5,7 +5,7 @@ banner:
   alternative: Cables, cabling, center
   source: images/port-industry-internet-connection.jpg
 certifications:
-  - title: 応用情報処理技術者
+  - title: 応用情報技術者
     year: 2016 年
   - title: 認定スクラムマスター
     year: 2022 年
@@ -114,7 +114,7 @@ skills:
       - title: Redis
       - title: RabbitMQ
   - icon: arrows-spin
-    title: CI / CD 、DevOps
+    title: CI / CD, DevOps
     items:
       - title: Jenkins
       - title: Prow
@@ -156,7 +156,7 @@ timelines:
                   - 成果の安全かつ高速なユーザーへの提供に向けた、ソフトウェア開発の生産性やコードベースの品質向上、リリースサイクルの高速化の推進
               - - AI エージェントを活用した自律的なソフトウェア開発プロセスの検討
                 - - 開発者体験と開発生産性の向上に向けた、AI エージェントが自律的に開発プロセスを遂行するフローの設計 / 検証と導入
-              - - 社内製のアプリケーションフレームワークや CI / CD ツールの機能追加・利便性向上への貢献
+              - - 社内製のアプリケーションフレームワークや CI / CD ツールの機能追加 / 利便性向上への貢献
                 - - 自サービスが内部で利用するフレームワーク / ツールの継続的な発展に貢献し、自サービスの価値 / 継続性を担保
               - チームの採用活動の牽引と組織の人材獲得への貢献、社内外への発表を通じたプロダクト / 会社のプレゼンス向上
         icon: network-wired
@@ -184,13 +184,13 @@ timelines:
                 - - Prow を用いて pytest を実行したり、GitHub Actions を用いて Ruff などを実行したりするための CI の整備
                   - Argo Rollouts, Tekton を用いて Kubernetes 上で Blue / Green デプロイするための CD の整備
               - バックエンドの API を実行してプロバイダー用の情報を管理するための Ansible Module / Playbook の実装
-              - ユーザーがファイアウォールや Managed Load Balancer を構成管理するやめの Terraform Provider の実装
+              - ユーザーがファイアウォールや Managed Load Balancer を構成管理するための Terraform Provider の実装
               - OpenAPI を用いた API リファレンスの執筆、Postman によるシナリオテストの実装
           - icon: trophy
             title: 実績 / 成果
             points:
               - Managed Load Balancer のバックエンドをゼロから設計しただけでなく、フロントエンドの画面を設計したり、企画チームや保守チームと協力してサービスの仕様を決定したりすることで、予定通りのリリースを達成
-              - ファイアウォールのバックエンドの開発環境と基盤をオンプレミス上の仮想サーバからクラウド上の Kubernetes へと移行する方式を確立し、トラブルなく商用移行を完遂
+              - ファイアウォールのバックエンドの開発環境と基盤をオンプレミス上の仮想サーバーからクラウド上の Kubernetes へと移行する方式を確立し、トラブルなく商用移行を完遂
               - 社内製のアプリケーションフレームワークや CI / CD ツールのバグ修正や機能追加をするだけでなく、その成果を他のチームにも展開し、サービス全体の品質向上に貢献
         icon: network-wired
         summary: |
@@ -215,7 +215,7 @@ timelines:
                   - PXE や Kickstart, Preseed などを用いて物理サーバー上に RHEL / CentOS, Ubuntu, ESXi などの OS を自動インストールするための非同期処理の設計 / 実装
                   - 物理サーバーから IPMI, Redfish, SNMP 経由でメトリクスを収集するための監視の設計 / 実装
               - - バックエンドの CI / CD の管理
-                - - Jenkins を用いて RSpec を実行したり、GitHub Actions を用いて Rubocop などを実行したりするための CI の整備
+                - - Jenkins を用いて RSpec を実行したり、GitHub Actions を用いて RuboCop などを実行したりするための CI の整備
                   - Jenkins と Ansible を組み合わせて仮想サーバー上で Blue / Green デプロイするための CD の整備
               - - オンプレミス上でのバックエンド基盤の運用
                 - - Redis, RabbitMQ の維持管理
@@ -223,7 +223,7 @@ timelines:
           - icon: trophy
             title: 実績 / 成果
             points:
-              - リリース手順を Jenkins と Ansible を用いて自動化することで稼動を削減し、冪等性を担保することで作業ミスを削減
+              - リリース手順を Jenkins と Ansible を用いて自動化することで稼働を削減し、冪等性を担保することで作業ミスを削減
               - RHEL / CentOS を iPXE で起動できない問題に直面したが、新たに pxelinux を検証して導入することでサービスとして予定通りのリリースを達成
               - 構築チームと協力して手順の見直しや工程の整理を行い、リージョン構築やグループ増設にかかる工期の短縮に貢献
         icon: server
