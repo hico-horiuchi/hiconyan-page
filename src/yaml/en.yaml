@@ -175,7 +175,7 @@ timelines:
                   - Designed and implemented background jobs (workflows) to deploy network products (e.g., vSRX) on virtual servers and configure them via REST APIs.
                   - Designed and implemented monitoring systems to collect metrics from network products (e.g., vSRX) via REST APIs and SNMP.
               - - CI / CD Pipeline Management
-                - - Configured CI pipelines to integrate pytest using Prow, and to integrate Ruff  using GitHub Actions.
+                - - Configured CI pipelines to integrate pytest using Prow, and to integrate Ruff using GitHub Actions.
                   - Configured CD pipelines for Blue / Green Deployment on Kubernetes using Argo Rollouts and Tekton.
               - - Infrastructure Automation
                 - - Developed Ansible modules and playbooks to automate provider configurations via backend APIs.
@@ -208,10 +208,10 @@ timelines:
               - - Backend Development using Ruby (Ruby on Rails, Sidekiq)
                 - - Designed and implemented REST APIs for on-demand provisioning of physical servers and hypervisors.
                   - Designed and implemented background jobs (workflows) to configure BIOS / UEFI of physical servers using BMC (iLO, iDRAC, iRMC, etc.).
-                  - Designed and implemented background jobs (workflows) to install operating systems (e.g., RHEL/CentOS, Ubuntu, ESXi) on physical servers using PXE, Kickstart, and Preseed.
-                  - Designed and implemented monitoring systems to collect metrics from physical servers via REST APIs and SNMP.
+                  - Designed and implemented background jobs (workflows) to install operating systems (e.g., RHEL / CentOS, Ubuntu, ESXi) on physical servers using PXE, Kickstart, and Preseed.
+                  - Designed and implemented monitoring systems to collect metrics from physical servers via IPMI, Redfish, and SNMP.
               - - CI / CD Pipeline Management
-                - - Configured CI pipelines to integrate RSpec using Jenkins, and to integrate Rubocop using GitHub Actions.
+                - - Configured CI pipelines to integrate RSpec using Jenkins, and to integrate RuboCop using GitHub Actions.
                   - Configured CD pipelines for Blue / Green Deployment on virtual servers using Jenkins and Ansible.
               - - On-premises Backend Infrastructure Operations
                 - - Maintained and managed Redis and RabbitMQ.
