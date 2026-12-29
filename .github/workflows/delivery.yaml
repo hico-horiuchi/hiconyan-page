@@ -12,12 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # https://github.com/actions/checkout/releases/tag/v4.2.2
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      # https://github.com/actions/setup-node/releases/tag/v4.3.0
-      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
           cache: npm
           node-version-file: .node-version
@@ -25,8 +23,7 @@ jobs:
         run: npm ci --production
       - name: build assets
         run: npm run build
-      # https://github.com/actions/upload-artifact/releases/tag/v4.6.2
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: public_${{ github.sha }}
           path: public/*
@@ -42,22 +39,18 @@ jobs:
     needs:
       - build
     steps:
-      # https://github.com/actions/checkout/releases/tag/v4.2.2
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      # https://github.com/actions/setup-node/releases/tag/v4.3.0
-      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
           cache: npm
           node-version-file: .node-version
-      # https://github.com/actions/download-artifact/releases/tag/v4.2.1
-      - uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e
+      - uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4.2.1
         with:
           name: public_${{ github.sha }}
           path: public
-      # https://github.com/google-github-actions/auth/releases/tag/v2.1.8
-      - uses: google-github-actions/auth@71f986410dfbc7added4569d411d040a91dc6935
+      - uses: google-github-actions/auth@71f986410dfbc7added4569d411d040a91dc6935 # v2.1.8
         with:
           create_credentials_file: true
           credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
@@ -87,17 +80,14 @@ jobs:
         !startsWith(github.head_ref, 'dependencies/')
       }}
     steps:
-      # https://github.com/actions/checkout/releases/tag/v4.2.2
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      # https://github.com/actions/setup-node/releases/tag/v4.3.0
-      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
           cache: npm
           node-version-file: .node-version
-      # https://github.com/google-github-actions/auth/releases/tag/v2.1.8
-      - uses: google-github-actions/auth@71f986410dfbc7added4569d411d040a91dc6935
+      - uses: google-github-actions/auth@71f986410dfbc7added4569d411d040a91dc6935 # v2.1.8
         with:
           create_credentials_file: true
           credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
@@ -109,8 +99,7 @@ jobs:
           channel=$(echo ${{ github.head_ref }} | tr _/ --)
           url=$(firebase hosting:channel:open ${channel} | awk '{ print $3 }')
           echo "url=${url}" >> ${GITHUB_OUTPUT}
-      # https://github.com/actions/github-script/releases/tag/v7.0.1
-      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         env:
           URL: ${{ steps.firebase_hosting_channel_open.outputs.url }}
         with:
@@ -139,12 +128,10 @@ jobs:
   security_check:
     runs-on: ubuntu-latest
     steps:
-      # https://github.com/actions/checkout/releases/tag/v4.2.2
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      # https://github.com/aquasecurity/trivy-action/releases/tag/0.35.0
-      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           scan-ref: package-lock.json
           scan-type: fs
