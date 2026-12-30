@@ -16,9 +16,28 @@ jobs:
           persist-credentials: false
       - name: set latest node version
         id: latest_node
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          major_version="v$(cat .node-version | cut -d '.' -f 1)"
-          version=$(curl -s "${GITHUB_API_URL}/repos/nodejs/node/releases?per_page=100" | jq -r '.[].tag_name' | grep "^${major_version}" | sort -t '.' -k 1,1n -k 2,2n -k 3,3n | tail -n 1 | tr -d 'v')
+          # Get the latest release of the current major version, at least 7 days old
+          current=$(cat .node-version)
+          version=$(gh api 'repos/nodejs/node/releases?per_page=100' | jq -r '
+            .[]
+            | select(.prerelease | not)
+            | select((.published_at | fromdate) < now - 7 * 24 * 60 * 60)
+            | .tag_name
+          ' | grep "^v${current%%.*}\." | sort -V | tail -n 1 | tr -d 'v')
+
+          # Fail if the version is invalid
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo '::error::Failed to get latest node version'
+            exit 1
+          fi
+
+          # Keep the current version unless the release is newer
+          version=$(printf '%s\n' "${current}" "${version}" | sort -V | tail -n 1)
+
+          # Set outputs
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
   update:
     runs-on: ubuntu-latest
