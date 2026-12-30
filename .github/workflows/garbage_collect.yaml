@@ -23,7 +23,9 @@ jobs:
           create_credentials_file: true
           credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
       - name: delete firebase hosting channel
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          channel=$(echo ${{ github.head_ref }} | tr _ -)
-          npx --no-install firebase hosting:channel:delete -f ${channel}
+          channel=$(echo "${HEAD_REF}" | tr _/ --)
+          npx --no-install firebase hosting:channel:delete -f "${channel}"
         continue-on-error: true

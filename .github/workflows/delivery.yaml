@@ -60,15 +60,19 @@ jobs:
           credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
       - name: create firebase hosting channel
         if: ${{ github.event_name == 'pull_request' }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          channel=$(echo ${{ github.head_ref }} | tr _/ --)
-          npx --no-install firebase hosting:channel:create ${channel}
+          channel=$(echo "${HEAD_REF}" | tr _/ --)
+          npx --no-install firebase hosting:channel:create "${channel}"
         continue-on-error: true
       - name: deploy to firebase hosting channel
         if: ${{ github.event_name == 'pull_request' }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          channel=$(echo ${{ github.head_ref }} | tr _/ --)
-          npx --no-install firebase hosting:channel:deploy ${channel}
+          channel=$(echo "${HEAD_REF}" | tr _/ --)
+          npx --no-install firebase hosting:channel:deploy "${channel}"
       - name: deploy to firebase
         if: ${{ github.event_name == 'push' }}
         run: npx --no-install firebase deploy
@@ -100,10 +104,12 @@ jobs:
           credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
       - name: set url for firebase hosting channel
         id: firebase_hosting_channel_open
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          channel=$(echo ${{ github.head_ref }} | tr _/ --)
-          url=$(npx --no-install firebase hosting:channel:open ${channel} | awk '{ print $3 }')
-          echo "url=${url}" >> ${GITHUB_OUTPUT}
+          channel=$(echo "${HEAD_REF}" | tr _/ --)
+          url=$(npx --no-install firebase hosting:channel:open "${channel}" | awk '{ print $3 }')
+          echo "url=${url}" >> "${GITHUB_OUTPUT}"
       - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         env:
           URL: ${{ steps.firebase_hosting_channel_open.outputs.url }}
