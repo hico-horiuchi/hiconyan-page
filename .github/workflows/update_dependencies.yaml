@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "0 0 * * 0"
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   preparation:
     runs-on: ubuntu-latest
@@ -14,11 +16,30 @@ jobs:
           persist-credentials: false
       - name: set latest node version
         id: latest_node
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          major_version="v$(cat .node-version | cut -d '.' -f 1)"
-          version=$(curl -s "${GITHUB_API_URL}/repos/nodejs/node/releases?per_page=100" | jq -r '.[].tag_name' | grep "^${major_version}" | sort -t '.' -k 1,1n -k 2,2n -k 3,3n | tail -n 1 | tr -d 'v')
+          # Get the latest release of the current major version, at least 7 days old
+          current=$(cat .node-version)
+          version=$(gh api 'repos/nodejs/node/releases?per_page=100' | jq -r '
+            .[]
+            | select(.prerelease | not)
+            | select((.published_at | fromdate) < now - 7 * 24 * 60 * 60)
+            | .tag_name
+          ' | grep "^v${current%%.*}\." | sort -V | tail -n 1 | tr -d 'v')
+
+          # Fail if the version is invalid
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo '::error::Failed to get latest node version'
+            exit 1
+          fi
+
+          # Keep the current version unless the release is newer
+          version=$(printf '%s\n' "${current}" "${version}" | sort -V | tail -n 1)
+
+          # Set outputs
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
-  pull_request:
+  update:
     runs-on: ubuntu-latest
     needs:
       - preparation
@@ -29,8 +50,7 @@ jobs:
       - name: update node version
         env:
           LATEST: ${{ needs.preparation.outputs.latest_node_version }}
-        run: |
-          echo ${LATEST} > .node-version
+        run: echo ${LATEST} > .node-version
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
         with:
           cache: npm
@@ -39,6 +59,45 @@ jobs:
         run: npm install
       - name: update dependencies
         run: npm update
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dependencies
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 1
+  pull_request:
+    runs-on: ubuntu-latest
+    needs:
+      - preparation
+      - update
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4.2.1
+        with:
+          name: dependencies
+          path: ${{ runner.temp }}/dependencies
+      # Pass versions via job outputs so that packages cannot tamper with them
+      - name: place updated files
+        env:
+          NODE_VERSION: ${{ needs.preparation.outputs.latest_node_version }}
+        run: |
+          # Place the files, rejecting missing files, symlinks and invalid JSON
+          for file in package.json package-lock.json; do
+            source="${RUNNER_TEMP}/dependencies/${file}"
+            if [[ ! -f "${source}" || -L "${source}" ]] || ! jq -e 'type == "object"' "${source}" > /dev/null; then
+              echo "::error::Invalid ${file}"
+              exit 1
+            fi
+
+            cp "${source}" "${file}"
+          done
+
+          # Write the versions from job outputs
+          echo "${NODE_VERSION}" > .node-version
       - name: set current date
         id: date
         run: |
